@@ -1,13 +1,7 @@
 import React, { useState } from 'react';
-import { BrowserRouter as Router, Route, Routes, Link, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import Groq from 'groq-sdk';
 import './App.css';
-import MolecularVis from './MolecularVis';
-import Summarizer from './Summarizer';
-import HomePage from './HomePage';
-import About from './About'
-import Contact from './ContactPage'
-
 
 // Set up Groq SDK with your API key
 const groq = new Groq({
@@ -15,7 +9,7 @@ const groq = new Groq({
   dangerouslyAllowBrowser: true,
 });
 
-function EquationBalancer() {
+function EqBalancer() {
   const [equation, setEquation] = useState('');
   const [response, setResponse] = useState('');
   const [loading, setLoading] = useState(false);
@@ -93,25 +87,7 @@ function EquationBalancer() {
   );
 }
 
-function App() {
-  return (
-    <Router>
-      <Routes>
-        {/* Home page (Chemical Equation Balancer) */}
-        <Route path="/" element={<HomePage />} />
-
-        {/* Molecular Visualizer page */}
-        <Route path="/eq-balancer" element={<EquationBalancer />} />
-        <Route path="/molecular-visualizer" element={<MolecularVis />} />
-        <Route path="/text-summarizer" element={<Summarizer />} />
-        <Route path="/about"  element = {<About />} />
-        <Route path='/contact' element = {<Contact/>} />
-      </Routes>
-    </Router>
-  );
-}
-
-export default App;
+export default EqBalancer;
 
 
 
